@@ -1,7 +1,7 @@
 const products = [
     {
         id: 1,
-        name: "Cemsan Electric Instant Water Heater – C3300",
+        name: "Cemsan Elektrik Ani Su Qızdırıcısı – C3300",
         category: "heater",
         price: 100.00,
         image: "mehsul1.jpeg",
@@ -82,7 +82,7 @@ const products = [
             "Yüksək tutum: 32 litr/dəqiqəyə qədər axın",
             "Qış / Yay rejimi seçimi",
             "Qaz alovu və su temperaturu tənzimlənməsi",
-            "Rəqəmsal C° göstərici ekranı",
+            "Rəqəmsal °C göstərici ekranı",
             "Aşağı su təzyiqində işləmə mexanizmi"
         ]
     },
@@ -262,14 +262,23 @@ const products = [
     }
 ];
 
+// ---------- Yaddaş (gizli rejimdə localStorage xəta verə bilər) ----------
+function readStore(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function writeStore(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* səbət yalnız bu səhifədə qalır */ }
+}
+
 // Səbət localStorage-dan oxunur; qiymətlər həmişə cari məhsul siyahısından yenilənir
 let cart = (() => {
     try {
-        const saved = JSON.parse(localStorage.getItem('bathshop_cart')) || [];
+        const saved = JSON.parse(readStore('bathshop_cart')) || [];
         return saved
             .map(item => {
-                const fresh = products.find(p => p.id === item.id);
-                return fresh ? { ...fresh, qty: item.qty || 1 } : null;
+                const fresh = item && products.find(p => p.id === item.id);
+                const qty = Math.min(99, Math.max(1, Math.floor(Number(item && item.qty)) || 1));
+                return fresh ? { ...fresh, qty } : null;
             })
             .filter(Boolean);
     } catch (e) {
@@ -279,9 +288,13 @@ let cart = (() => {
 let currentCategory = 'all';
 let currentLang = 'az';
 
+const BACKEND_URL = "https://bathshop-api.onrender.com";
+const SHOP_WHATSAPP = "994776110233";
+
 // Tərcümələr lüğəti (AZ, EN, RU)
 const translations = {
     az: {
+        pageTitle: "bathshop.az - Hamam və Banyo Məhsulları",
         heroTitle: "Eviniz üçün Ən Keyfiyyətli Banyo Məhsulları",
         heroSub: "Bakı daxili sürətli çatdırılma və rəsmi zəmanət | Əlaqə: 077 611 02 33",
         badge1: "Sürətli Çatdırılma",
@@ -300,11 +313,33 @@ const translations = {
         nameLabel: "Ad və Soyadınız:",
         namePlaceholder: "Məs: Əli Əliyev",
         phoneLabel: "Əlaqə nömrəniz:",
+        phoneHint: n => `Nömrəni kodsuz daxil edin (${n} rəqəm)`,
         completeBtn: "Sifarişi Təsdiq Et",
+        sendingBtn: "Göndərilir...",
         locationText: "Bakı, Azərbaycan",
-        toastAdded: "Məhsul səbətə əlavə edildi!"
+        toastAdded: "Məhsul səbətə əlavə edildi!",
+        contactPhone: "Əlaqə nömrəsi:",
+        specsTitle: "Texniki xüsusiyyətlər və üstünlüklər:",
+        errEmpty: "Səbətiniz boşdur!",
+        errName: "Lütfən ad və soyadınızı düzgün daxil edin!",
+        errPhone: n => `Nömrə dəqiq ${n} rəqəmdən ibarət olmalıdır!`,
+        errServer: "Sifarişi saytdan göndərmək alınmadı. Eyni sifarişi bir toxunuşla WhatsApp-dan göndərə bilərsiniz:",
+        waOrderBtn: "Sifarişi WhatsApp-dan göndər",
+        successTitle: "Sifarişiniz uğurla qəbul edildi!",
+        successDesc: "Tezliklə nümayəndəmiz sizinlə əlaqə saxlayacaq.",
+        closeBtn: "Bağla",
+        removeBtn: "Sil",
+        lessBtn: "Azalt",
+        moreBtn: "Artır",
+        langLabel: "Dil",
+        codeLabel: "Ölkə kodu",
+        waTitle: "WhatsApp ilə əlaqə",
+        footerRights: "Bütün hüquqlar qorunur.",
+        footerContact: "Əlaqə:",
+        footerCredit: "Sayt sifarişi və digər sayt nümunələrini görmək üçün:"
     },
     en: {
+        pageTitle: "bathshop.az - Bathroom and Heating Products",
         heroTitle: "Best Quality Bathroom Products for Your Home",
         heroSub: "Fast delivery within Baku & official warranty | Contact: 077 611 02 33",
         badge1: "Fast Delivery",
@@ -323,11 +358,33 @@ const translations = {
         nameLabel: "Full Name:",
         namePlaceholder: "Ex: Ali Aliyev",
         phoneLabel: "Your Phone Number:",
+        phoneHint: n => `Enter the number without the code (${n} digits)`,
         completeBtn: "Confirm Order",
+        sendingBtn: "Sending...",
         locationText: "Baku, Azerbaijan",
-        toastAdded: "Added to cart!"
+        toastAdded: "Added to cart!",
+        contactPhone: "Phone:",
+        specsTitle: "Specifications and advantages:",
+        errEmpty: "Your cart is empty!",
+        errName: "Please enter your full name!",
+        errPhone: n => `The number must have exactly ${n} digits!`,
+        errServer: "The order could not be sent from the site. You can send the same order on WhatsApp with one tap:",
+        waOrderBtn: "Send the order on WhatsApp",
+        successTitle: "Your order has been received!",
+        successDesc: "Our representative will contact you shortly.",
+        closeBtn: "Close",
+        removeBtn: "Remove",
+        lessBtn: "Decrease",
+        moreBtn: "Increase",
+        langLabel: "Language",
+        codeLabel: "Country code",
+        waTitle: "Contact us on WhatsApp",
+        footerRights: "All rights reserved.",
+        footerContact: "Contact:",
+        footerCredit: "To order a website and see more examples:"
     },
     ru: {
+        pageTitle: "bathshop.az - Товары для ванной и отопления",
         heroTitle: "Лучшие товары для ванной для вашего дома",
         heroSub: "Быстрая доставка по Баку и официальная гарантия | Контакты: 077 611 02 33",
         badge1: "Быстрая доставка",
@@ -346,42 +403,87 @@ const translations = {
         nameLabel: "Имя и Фамилия:",
         namePlaceholder: "Пример: Али Алиев",
         phoneLabel: "Номер телефона:",
+        phoneHint: n => `Введите номер без кода (цифр: ${n})`,
         completeBtn: "Подтвердить заказ",
+        sendingBtn: "Отправляется...",
         locationText: "Баку, Азербайджан",
-        toastAdded: "Товар добавлен в корзину!"
+        toastAdded: "Товар добавлен в корзину!",
+        contactPhone: "Телефон:",
+        specsTitle: "Технические характеристики и преимущества:",
+        errEmpty: "Ваша корзина пуста!",
+        errName: "Пожалуйста, введите имя и фамилию!",
+        errPhone: n => `Номер должен содержать ровно ${n} цифр!`,
+        errServer: "Не удалось отправить заказ с сайта. Этот же заказ можно отправить в WhatsApp одним нажатием:",
+        waOrderBtn: "Отправить заказ в WhatsApp",
+        successTitle: "Ваш заказ успешно принят!",
+        successDesc: "Наш представитель скоро свяжется с вами.",
+        closeBtn: "Закрыть",
+        removeBtn: "Удалить",
+        lessBtn: "Уменьшить",
+        moreBtn: "Увеличить",
+        langLabel: "Язык",
+        codeLabel: "Код страны",
+        waTitle: "Связаться в WhatsApp",
+        footerRights: "Все права защищены.",
+        footerContact: "Контакты:",
+        footerCredit: "Заказать сайт и посмотреть другие примеры:"
     }
 };
 
-const productsContainer = document.getElementById('products-container');
-const cartModal = document.getElementById('cart-modal');
-const productModal = document.getElementById('product-modal');
-const modalProductDetails = document.getElementById('modal-product-details');
-const cartItemsContainer = document.getElementById('cart-items');
-const cartCount = document.getElementById('cart-count');
-const cartTotal = document.getElementById('cart-total');
-const BACKEND_URL = "https://bathshop-api.onrender.com";
+const byId = id => document.getElementById(id);
+const productsContainer = byId('products-container');
+const cartModal = byId('cart-modal');
+const productModal = byId('product-modal');
+const successModal = byId('success-modal');
+const modalProductDetails = byId('modal-product-details');
+const cartItemsContainer = byId('cart-items');
+const cartCount = byId('cart-count');
+const cartTotal = byId('cart-total');
+
+// Məhsulun seçilmiş dildəki mətni (tərcümə yoxdursa, AZ)
+function localized(product) {
+    const tr = productTranslations[product.id] && productTranslations[product.id][currentLang];
+    return {
+        name: (tr && tr.name) || product.name,
+        description: (tr && tr.description) || product.description || '',
+        specs: (tr && tr.specs) || product.specs || []
+    };
+}
+
+// Şəkillər kiçik WebP kimi verilir (img/mehsul1.webp), orijinal JPEG ehtiyatdır
+function imgTag(product, alt, lazy) {
+    const webp = 'img/' + product.image.replace('.jpeg', '.webp');
+    return `<img src="${webp}" alt="${alt}" decoding="async"${lazy ? ' loading="lazy"' : ''} onerror="this.onerror=null;this.src='${product.image}'">`;
+}
 
 // Kateqoriya üzrə filtrləmə
 function filterProducts(category) {
     currentCategory = category;
-
-    const buttons = document.querySelectorAll('.filter-btn');
-    buttons.forEach(btn => btn.classList.remove('active'));
-
-    const activeBtn = document.getElementById(`btn-${category}`);
-    if (activeBtn) activeBtn.classList.add('active');
-
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.id === `btn-${category}`;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active);
+    });
     renderProducts();
 }
 
 // Dil dəyişdirmə funksiyası
+let openProductId = null;
 function changeLanguage(lang) {
+    if (!translations[lang]) lang = 'az';
     currentLang = lang;
+    writeStore('bathshop_lang', lang);
     const t = translations[lang];
 
+    document.documentElement.lang = lang;
+    document.title = t.pageTitle;
+
     const setText = (id, text) => {
-        const el = document.getElementById(id);
-        if (el) el.innerText = text;
+        const el = byId(id);
+        if (el) el.textContent = text;
+    };
+    const setLabel = (selector, text) => {
+        document.querySelectorAll(selector).forEach(el => el.setAttribute('aria-label', text));
     };
 
     setText('hero-title', t.heroTitle);
@@ -399,11 +501,24 @@ function changeLanguage(lang) {
     setText('total-label', t.totalLabel);
     setText('name-label', t.nameLabel);
     setText('phone-label', t.phoneLabel);
+    setText('phone-hint', t.phoneHint(phoneLength()));
     setText('complete-btn-text', t.completeBtn);
+    setText('success-title', t.successTitle);
+    setText('success-desc', t.successDesc);
+    setText('success-close', t.closeBtn);
+    setText('footer-rights', t.footerRights);
+    setText('footer-contact', t.footerContact);
+    setText('footer-credit', t.footerCredit);
+    setLabel('.close-btn, .modal-close-btn', t.closeBtn);
+    setLabel('#language-select', t.langLabel);
+    setLabel('#country-code', t.codeLabel);
+    setLabel('.whatsapp-float', t.waTitle);
+    document.querySelector('.whatsapp-float').title = t.waTitle;
 
-    const nameInput = document.getElementById('customer-name');
-    if (nameInput) nameInput.placeholder = t.namePlaceholder;
+    byId('customer-name').placeholder = t.namePlaceholder;
+    byId('language-select').value = lang;
 
+    hideCheckoutError();
     renderProducts();
     updateCart();
 }
@@ -418,23 +533,24 @@ function renderProducts() {
 
     const t = translations[currentLang];
 
-    productsContainer.innerHTML = filteredProducts.map(product => {
+    productsContainer.innerHTML = filteredProducts.map((product, index) => {
+        const { name } = localized(product);
         const catBadge = { kombi: t.filterKombi, nasos: t.filterNasos }[product.category] || t.filterHeater;
         return `
         <div class="product-card">
             <span class="card-badge">${catBadge}</span>
             <div class="img-wrapper" onclick="openProductModal(${product.id})">
-                <img src="${product.image}" alt="${product.name}">
+                ${imgTag(product, name, index > 3)}
             </div>
             <div class="product-info">
-                <h3 class="product-title" onclick="openProductModal(${product.id})">${product.name}</h3>
+                <h3 class="product-title" onclick="openProductModal(${product.id})" title="${name}">${name}</h3>
                 <div class="product-price">${product.price.toFixed(2)} ₼</div>
                 <div class="product-actions">
-                    <button class="details-btn" onclick="openProductModal(${product.id})">
-                        <i class="fas fa-info-circle"></i> ${t.detailsBtn}
+                    <button type="button" class="details-btn" onclick="openProductModal(${product.id})" aria-label="${t.detailsBtn}: ${name}">
+                        <i class="fas fa-info-circle" aria-hidden="true"></i> ${t.detailsBtn}
                     </button>
-                    <button class="add-to-cart" onclick="addToCart(${product.id})">
-                        <i class="fas fa-cart-plus"></i> ${t.addToCart}
+                    <button type="button" class="add-to-cart" onclick="addToCart(${product.id})" aria-label="${t.addToCart}: ${name}">
+                        <i class="fas fa-cart-plus" aria-hidden="true"></i> ${t.addToCart}
                     </button>
                 </div>
             </div>
@@ -443,65 +559,98 @@ function renderProducts() {
     }).join('');
 }
 
+// ---------- Pəncərələr: fokus, Esc, arxa fonun sürüşməməsi ----------
+let lastFocused = null;
+function openLayer(layer) {
+    if (!layer || layer.classList.contains('active')) return;
+    if (!document.querySelector('.modal.active, .cart-modal.active')) lastFocused = document.activeElement;
+    layer.classList.add('active');
+    document.body.classList.add('no-scroll');
+    const first = layer.querySelector('button');
+    if (first) first.focus({ preventScroll: true });
+}
+
+function closeLayer(layer) {
+    if (!layer || !layer.classList.contains('active')) return;
+    layer.classList.remove('active');
+    if (document.querySelector('.modal.active, .cart-modal.active')) return;
+    document.body.classList.remove('no-scroll');
+    if (lastFocused && document.contains(lastFocused)) lastFocused.focus({ preventScroll: true });
+    lastFocused = null;
+}
+
+document.addEventListener('keydown', event => {
+    const layer = document.querySelector('.modal.active, .cart-modal.active');
+    if (!layer) return;
+    if (event.key === 'Escape') {
+        closeLayer(layer);
+    } else if (event.key === 'Tab') {
+        const items = [...layer.querySelectorAll('a[href], button, input, select')]
+            .filter(el => !el.disabled && el.offsetParent !== null);
+        if (!items.length) return;
+        const first = items[0], last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    }
+});
+
 // Məhsul detallarını modalda göstər
 function openProductModal(productId) {
     const product = products.find(p => p.id === productId);
     if (!product) return;
 
     const t = translations[currentLang];
-
-    const specsHtml = (product.specs || [])
-        .map(spec => `<li>${spec}</li>`)
-        .join('');
-
-    const descHtml = product.description
-        ? `<p style="color:#475569; margin-bottom:12px;">${product.description}</p>`
-        : '';
+    const { name, description, specs } = localized(product);
 
     modalProductDetails.innerHTML = `
         <div class="detail-grid">
-            <img src="${product.image}" alt="${product.name}">
-            <h2>${product.name}</h2>
-            <div class="product-price" style="margin-top:8px;">${product.price.toFixed(2)} ₼</div>
-            ${descHtml}
+            ${imgTag(product, name, false)}
+            <h2 id="product-modal-title">${name}</h2>
+            <div class="product-price detail-price">${product.price.toFixed(2)} ₼</div>
+            ${description ? `<p class="detail-desc">${description}</p>` : ''}
             <div class="contact-info">
-                <i class="fas fa-phone-alt"></i> Əlaqə nömrəsi: <a href="tel:${product.phone}">${product.phone}</a>
+                <i class="fas fa-phone-alt" aria-hidden="true"></i> ${t.contactPhone} <a href="tel:+${SHOP_WHATSAPP}">${product.phone}</a>
             </div>
             <div class="detail-specs">
-                <strong>Texniki xüsusiyyətlər və üstünlüklər:</strong>
-                <ul>${specsHtml}</ul>
+                <strong>${t.specsTitle}</strong>
+                <ul>${specs.map(spec => `<li>${spec}</li>`).join('')}</ul>
             </div>
-            <button class="add-to-cart" onclick="addToCart(${product.id}); closeProductModal();" style="width:100%; margin-top: 18px; padding: 14px;">
-                <i class="fas fa-cart-plus"></i> ${t.addToCart}
+            <button type="button" class="add-to-cart detail-add" onclick="addToCart(${product.id}); closeProductModal();">
+                <i class="fas fa-cart-plus" aria-hidden="true"></i> ${t.addToCart}
             </button>
         </div>
     `;
-    if (productModal) productModal.classList.add('active');
+    openLayer(productModal);
+    productModal.querySelector('.modal-content').scrollTop = 0;
 }
 
 function closeProductModal() {
-    if (productModal) productModal.classList.remove('active');
+    closeLayer(productModal);
 }
 
 function closeSuccessModal() {
-    const successModal = document.getElementById('success-modal');
-    if (successModal) successModal.classList.remove('active');
+    closeLayer(successModal);
 }
 
 // Kənara kliklədikdə modalı bağla
 function closeOnOverlay(event, modalId) {
-    if (event.target.id === modalId) {
-        document.getElementById(modalId).classList.remove('active');
-    }
+    if (event.target.id === modalId) closeLayer(byId(modalId));
 }
 
 // Bildiriş göstər
+let toastTimer = null;
 function showToast(msg) {
-    const toast = document.getElementById('toast');
+    const toast = byId('toast');
     if (!toast) return;
-    toast.innerText = msg;
+    toast.textContent = msg;
     toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 2200);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
 }
 
 // Səbətə əlavə et
@@ -511,7 +660,7 @@ function addToCart(productId) {
 
     const existing = cart.find(item => item.id === productId);
     if (existing) {
-        existing.qty = (existing.qty || 1) + 1;
+        existing.qty = Math.min(99, existing.qty + 1);
     } else {
         cart.push({ ...product, qty: 1 });
     }
@@ -522,191 +671,213 @@ function addToCart(productId) {
 
 // Miqdarı dəyişdir
 function changeQty(productId, delta) {
-    const itemIndex = cart.findIndex(item => item.id === productId);
-    if (itemIndex === -1) return;
-
-    cart[itemIndex].qty = (cart[itemIndex].qty || 1) + delta;
-    if (cart[itemIndex].qty <= 0) {
-        cart.splice(itemIndex, 1);
+    const item = cart.find(i => i.id === productId);
+    if (!item) return;
+    if (item.qty + delta <= 0) {
+        removeFromCart(productId);
+        return;
     }
+    item.qty = Math.min(99, item.qty + delta);
     saveAndSyncCart();
+    // siyahı yenidən çəkildiyi üçün fokusu eyni düyməyə qaytar
+    const btn = cartItemsContainer.querySelector(`[data-qty="${productId}:${delta}"]`);
+    if (btn) btn.focus({ preventScroll: true });
 }
 
 // Səbətdən sil
 function removeFromCart(productId) {
     cart = cart.filter(item => item.id !== productId);
     saveAndSyncCart();
+    const closeBtn = cartModal.querySelector('.close-btn');
+    if (cartModal.classList.contains('active') && closeBtn) closeBtn.focus({ preventScroll: true });
 }
 
 function saveAndSyncCart() {
-    localStorage.setItem('bathshop_cart', JSON.stringify(cart));
+    writeStore('bathshop_cart', JSON.stringify(cart.map(({ id, qty }) => ({ id, qty }))));
+    hideCheckoutError();
     updateCart();
+}
+
+function cartSum() {
+    return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 }
 
 // Səbəti yenilə
 function updateCart() {
-    const totalItems = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
-    if (cartCount) cartCount.innerText = totalItems;
-
     const t = translations[currentLang];
+    const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+    if (cartCount) cartCount.textContent = totalItems;
+    document.querySelector('.cart-btn').setAttribute('aria-label', `${t.cartTitle}: ${totalItems}`);
+    if (cartTotal) cartTotal.textContent = cartSum().toFixed(2);
+    if (!cartItemsContainer) return;
 
     if (cart.length === 0) {
-        if (cartItemsContainer) {
-            cartItemsContainer.innerHTML = `
-                <div class="empty-cart-box">
-                    <i class="fas fa-shopping-basket"></i>
-                    <p>${t.cartEmpty}</p>
-                </div>
-            `;
-        }
-        if (cartTotal) cartTotal.innerText = '0.00';
+        cartItemsContainer.innerHTML = `
+            <div class="empty-cart-box">
+                <i class="fas fa-shopping-basket" aria-hidden="true"></i>
+                <p>${t.cartEmpty}</p>
+            </div>
+        `;
         return;
     }
 
-        if (cartItemsContainer) {
-        cartItemsContainer.innerHTML = cart.map(item => {
-            const qty = item.qty || 1;
-            return `
-            <div class="cart-item">
-                <div class="cart-item-img">
-                    <img src="${item.image}" alt="${item.name}">
-                </div>
-                <div class="cart-item-info">
-                    <h4>${item.name}</h4>
-                    <small>${(item.price * qty).toFixed(2)} ₼ (${item.price.toFixed(2)} ₼ × ${qty})</small>
-                    <div class="qty-controls">
-                        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-                        <span>${qty}</span>
-                        <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-                    </div>
-                </div>
-                <button class="remove-btn" onclick="removeFromCart(${item.id})" title="Sil">
-                    <i class="fas fa-trash"></i>
-                </button>
+    cartItemsContainer.innerHTML = cart.map(item => {
+        const { name } = localized(item);
+        return `
+        <div class="cart-item">
+            <div class="cart-item-img">
+                ${imgTag(item, '', false)}
             </div>
-            `;
-        }).join('');
-    }
-
-    const total = cart.reduce((sum, item) => sum + item.price * (item.qty || 1), 0);
-    if (cartTotal) cartTotal.innerText = total.toFixed(2);
+            <div class="cart-item-info">
+                <h4>${name}</h4>
+                <small>${(item.price * item.qty).toFixed(2)} ₼ (${item.price.toFixed(2)} ₼ × ${item.qty})</small>
+                <div class="qty-controls">
+                    <button type="button" class="qty-btn" data-qty="${item.id}:-1" onclick="changeQty(${item.id}, -1)" aria-label="${t.lessBtn}: ${name}">−</button>
+                    <span>${item.qty}</span>
+                    <button type="button" class="qty-btn" data-qty="${item.id}:1" onclick="changeQty(${item.id}, 1)" aria-label="${t.moreBtn}: ${name}">+</button>
+                </div>
+            </div>
+            <button type="button" class="remove-btn" onclick="removeFromCart(${item.id})" title="${t.removeBtn}" aria-label="${t.removeBtn}: ${name}">
+                <i class="fas fa-trash" aria-hidden="true"></i>
+            </button>
+        </div>
+        `;
+    }).join('');
 }
 
 // Səbət pəncərəsini aç/bağla
 function toggleCart() {
-    if (cartModal) cartModal.classList.toggle('active');
+    if (cartModal.classList.contains('active')) {
+        closeLayer(cartModal);
+    } else {
+        openLayer(cartModal);
+    }
 }
 
-// Sifarişi tamamla
-async function checkoutOrder() {
-    const nameInput = document.getElementById('customer-name');
-    const phoneInput = document.getElementById('customer-phone');
-    const errorDiv = document.getElementById('checkout-error');
-    const submitBtn = document.getElementById('checkout-submit-btn');
+// ---------- Telefon nömrəsi ----------
+function phoneLength() {
+    const select = byId('country-code');
+    return parseInt(select.options[select.selectedIndex].getAttribute('data-length'), 10);
+}
 
-    if (errorDiv) {
-        errorDiv.style.display = 'none';
-        errorDiv.textContent = '';
-    }
+// "070 123 45 67", "+994701234567", "994701234567" -> "701234567"
+function cleanPhone(value) {
+    const code = byId('country-code').value.replace('+', '');
+    const length = phoneLength();
+    let digits = value.replace(/\D/g, '').replace(/^00/, '');
+    if (digits.length > length && digits.startsWith(code)) digits = digits.slice(code.length);
+    if (code === '7' && digits.length === length + 1 && digits.startsWith('8')) digits = digits.slice(1);
+    return digits.replace(/^0+/, '');
+}
+
+// Ölkə dəyişəndə göstərişi yenilə (yazılmış nömrə silinmir)
+function updatePhoneMask() {
+    byId('phone-hint').textContent = translations[currentLang].phoneHint(phoneLength());
+    hideCheckoutError();
+}
+
+// ---------- Sifariş ----------
+function hideCheckoutError() {
+    const box = byId('checkout-error');
+    box.style.display = 'none';
+    box.textContent = '';
+}
+
+function showCheckoutError(text, focusEl) {
+    const box = byId('checkout-error');
+    box.textContent = text;
+    box.style.display = 'block';
+    if (focusEl) focusEl.focus();
+    box.scrollIntoView({ block: 'nearest' });
+}
+
+// Server işləmirsə, sifariş itməsin: hazır mətnlə WhatsApp linki
+function whatsappOrderLink(order) {
+    const lines = order.items.map(item => `• ${item.name} — ${item.price.toFixed(2)} ₼`);
+    const text = `Salam, bathshop.az saytından sifariş vermək istəyirəm.\n\nAd: ${order.name}\nTelefon: ${order.phone}\n\n${lines.join('\n')}\n\nCəmi: ${order.total.toFixed(2)} ₼`;
+    return `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(text)}`;
+}
+
+function offerWhatsappOrder(order) {
+    const t = translations[currentLang];
+    showCheckoutError(t.errServer);
+    const link = document.createElement('a');
+    link.className = 'wa-order-btn';
+    link.href = whatsappOrderLink(order);
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.innerHTML = '<i class="fab fa-whatsapp" aria-hidden="true"></i> ';
+    link.append(t.waOrderBtn);
+    const box = byId('checkout-error');
+    box.append(link);
+    box.scrollIntoView({ block: 'nearest' });
+}
+
+let sending = false;
+async function checkoutOrder() {
+    if (sending) return;
+    const t = translations[currentLang];
+    const nameInput = byId('customer-name');
+    const phoneInput = byId('customer-phone');
+    const submitBtn = byId('checkout-submit-btn');
+    hideCheckoutError();
 
     if (cart.length === 0) {
-        if (errorDiv) {
-            errorDiv.textContent = 'Səbətiniz boşdur!';
-            errorDiv.style.display = 'block';
-        }
+        showCheckoutError(t.errEmpty);
         return;
     }
 
-    const customerName = nameInput ? nameInput.value.trim() : '';
-    const customerPhone = phoneInput ? phoneInput.value.trim() : '';
-
+    const customerName = nameInput.value.trim();
     if (customerName.length < 2) {
-        if (errorDiv) {
-            errorDiv.textContent = 'Lütfən ad və soyadınızı düzgün daxil edin!';
-            errorDiv.style.display = 'block';
-        }
+        showCheckoutError(t.errName, nameInput);
         return;
     }
 
-    const countrySelect = document.getElementById('country-code');
-    const selectedOption = countrySelect ? countrySelect.options[countrySelect.selectedIndex] : null;
-    const requiredLength = selectedOption ? parseInt(selectedOption.getAttribute('data-length')) : 9;
-
-    const phoneRegex = new RegExp(`^\\d{${requiredLength}}$`);
-    if (!phoneRegex.test(customerPhone)) {
-        if (errorDiv) {
-            errorDiv.textContent = `Nömrə dəqiq ${requiredLength} rəqəmdən ibarət olmalıdır!`;
-            errorDiv.style.display = 'block';
-        }
+    const customerPhone = cleanPhone(phoneInput.value);
+    if (customerPhone.length !== phoneLength()) {
+        showCheckoutError(t.errPhone(phoneLength()), phoneInput);
         return;
     }
+    phoneInput.value = customerPhone;
 
-    const countryCode = countrySelect ? countrySelect.value : '+994';
-    const fullPhoneNumber = countryCode + customerPhone;
-    const totalAmount = cart.reduce((sum, item) => sum + item.price * (item.qty || 1), 0);
-
+    // Mağaza sahibi üçün məhsul adları həmişə AZ göndərilir
     const orderData = {
         name: customerName,
-        phone: fullPhoneNumber,
+        phone: byId('country-code').value + customerPhone,
         items: cart.map(item => ({
-            name: `${item.name} (x${item.qty || 1})`,
-            price: parseFloat((item.price * (item.qty || 1)).toFixed(2))
+            name: `${item.name} (x${item.qty})`,
+            price: parseFloat((item.price * item.qty).toFixed(2))
         })),
-        total: parseFloat(totalAmount.toFixed(2))
+        total: parseFloat(cartSum().toFixed(2))
     };
 
-    if (submitBtn) submitBtn.disabled = true;
+    sending = true;
+    submitBtn.disabled = true;
+    byId('complete-btn-text').textContent = t.sendingBtn;
 
     try {
         const response = await fetch(`${BACKEND_URL}/api/checkout`, {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify(orderData)
         });
+        if (!response.ok) throw new Error(`Server error ${response.status}`);
 
-        if (response.ok) {
-            cart = [];
-            saveAndSyncCart();
-            if (nameInput) nameInput.value = '';
-            if (phoneInput) phoneInput.value = '';
-            toggleCart();
-
-            const successModal = document.getElementById('success-modal');
-            if (successModal) successModal.classList.add('active');
-        } else {
-            throw new Error("Server error");
-        }
+        cart = [];
+        saveAndSyncCart();
+        nameInput.value = '';
+        phoneInput.value = '';
+        closeLayer(cartModal);
+        openLayer(successModal);
     } catch (error) {
         console.error("Xəta:", error);
-        if (errorDiv) {
-            errorDiv.textContent = 'Serverlə əlaqə qurularkən xəta baş verdi. Yenidən cəhd edin.';
-            errorDiv.style.display = 'block';
-        }
+        offerWhatsappOrder(orderData);
     } finally {
-        if (submitBtn) submitBtn.disabled = false;
-    }
-}
-
-// Ölkə koduna görə telefon nömrəsi limitini tənzimləyən funksiya
-function updatePhoneMask() {
-    const countrySelect = document.getElementById('country-code');
-    const phoneInput = document.getElementById('customer-phone');
-    const phoneHint = document.getElementById('phone-hint');
-
-    if (!countrySelect || !phoneInput) return;
-
-    const selectedOption = countrySelect.options[countrySelect.selectedIndex];
-    const maxLength = selectedOption.getAttribute('data-length');
-
-    phoneInput.setAttribute('maxlength', maxLength);
-    phoneInput.value = '';
-    if (phoneHint) {
-        phoneHint.textContent = `Nömrəni kodsuz daxil edin (${maxLength} rəqəm)`;
+        sending = false;
+        submitBtn.disabled = false;
+        byId('complete-btn-text').textContent = translations[currentLang].completeBtn;
     }
 }
 
 // İlkin işə düşmə
-renderProducts();
-updateCart();
+changeLanguage(readStore('bathshop_lang') || 'az');

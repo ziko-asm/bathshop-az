@@ -5,28 +5,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>bathshop.az - Hamam və Banyo Məhsulları</title>
     <meta name="description" content="bathshop.az — Bakıda su qızdırıcıları, kombilər və su nasosları: orijinal məhsullar, rəsmi zəmanət, sürətli çatdırılma. Sifariş: 077 611 02 33.">
+    <link rel="canonical" href="https://bathshop-az-selling-site.vercel.app/">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="bathshop.az">
+    <meta property="og:locale" content="az_AZ">
+    <meta property="og:url" content="https://bathshop-az-selling-site.vercel.app/">
+    <meta property="og:title" content="bathshop.az - Hamam və Banyo Məhsulları">
+    <meta property="og:description" content="Su qızdırıcıları, kombilər və su nasosları: orijinal məhsullar, rəsmi zəmanət, Bakı daxili sürətli çatdırılma.">
+    <meta property="og:image" content="https://bathshop-az-selling-site.vercel.app/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Store","name":"bathshop.az","url":"https://bathshop-az-selling-site.vercel.app/","image":"https://bathshop-az-selling-site.vercel.app/og-image.jpg","telephone":"+994776110233","address":{"@type":"PostalAddress","addressLocality":"Bakı","addressCountry":"AZ"}}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
     <!-- FontAwesome ikonlar üçün -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=4">
-    <link rel="icon" href="bathshop.jpeg">
+    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="icon" href="img/icon.png">
+    <link rel="apple-touch-icon" href="img/icon.png">
 </head>
 <body>
 
     <!-- Header / Yuxarı Naviqasiya -->
     <header class="site-header">
-        <a href="#" class="logo-container">
+        <a href="./" class="logo-container">
             <div class="logo-icon">
-                <i class="fas fa-bath"></i>
+                <i class="fas fa-bath" aria-hidden="true"></i>
             </div>
-            <img src="bathshop.jpeg" alt="BathShop" class="site-logo">
+            <img src="img/logo.webp" alt="" class="site-logo" width="54" height="40">
             <span class="domain-name">bathshop.az</span>
         </a>
 
         <div class="header-right">
             <!-- Dil Seçimi (AZ, EN, RU) -->
             <div class="lang-wrapper">
-                <i class="fas fa-globe"></i>
-                <select id="language-select" onchange="changeLanguage(this.value)">
+                <i class="fas fa-globe" aria-hidden="true"></i>
+                <select id="language-select" aria-label="Dil" onchange="changeLanguage(this.value)">
                     <option value="az" selected>AZ</option>
                     <option value="en">EN</option>
                     <option value="ru">RU</option>
@@ -34,41 +53,41 @@
             </div>
 
             <div class="location-badge">
-                <i class="fas fa-map-marker-alt"></i>
+                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                 <span id="location-text">Bakı, Azərbaycan</span>
             </div>
 
             <!-- Müəllif / Instagram -->
             <a href="https://www.instagram.com/ziiyaa.a_/" target="_blank" rel="noopener noreferrer" class="author-badge" title="Instagram: @ziiyaa.a_">
-                <i class="fab fa-instagram"></i>
+                <i class="fab fa-instagram" aria-hidden="true"></i>
                 <span>By Ziya Azizov</span>
             </a>
 
             <!-- Səbət Düyməsi -->
-            <button class="cart-btn" onclick="toggleCart()" aria-label="Səbət">
-                <i class="fas fa-shopping-bag"></i>
+            <button type="button" class="cart-btn" onclick="toggleCart()" aria-label="Səbət">
+                <i class="fas fa-shopping-bag" aria-hidden="true"></i>
                 <span id="cart-count">0</span>
             </button>
         </div>
     </header>
 
     <!-- Canlı Kreativ Hero Banner -->
-    <section class="hero-banner">
+    <section class="hero-banner" aria-labelledby="hero-title">
         <div class="hero-content">
             <h1 id="hero-title">Eviniz üçün Ən Keyfiyyətli Banyo Məhsulları</h1>
             <p id="hero-sub">Bakı daxili sürətli çatdırılma və rəsmi zəmanət | Əlaqə: 077 611 02 33</p>
 
             <div class="hero-badges">
                 <div class="hero-chip">
-                    <i class="fas fa-truck-fast"></i>
+                    <i class="fas fa-truck-fast" aria-hidden="true"></i>
                     <span id="badge-1">Sürətli Çatdırılma</span>
                 </div>
                 <div class="hero-chip">
-                    <i class="fas fa-shield-halved"></i>
+                    <i class="fas fa-shield-halved" aria-hidden="true"></i>
                     <span id="badge-2">Rəsmi Zəmanət</span>
                 </div>
                 <div class="hero-chip">
-                    <i class="fas fa-award"></i>
+                    <i class="fas fa-award" aria-hidden="true"></i>
                     <span id="badge-3">Orijinal Məhsullar</span>
                 </div>
             </div>
@@ -82,17 +101,17 @@
 
             <!-- Kateqoriya Filtrləri Düymələri -->
             <div class="filter-group">
-                <button id="btn-all" class="filter-btn active" onclick="filterProducts('all')">
-                    <i class="fas fa-border-all"></i> <span id="text-all">Hamısı</span>
+                <button type="button" id="btn-all" class="filter-btn active" aria-pressed="true" onclick="filterProducts('all')">
+                    <i class="fas fa-border-all" aria-hidden="true"></i> <span id="text-all">Hamısı</span>
                 </button>
-                <button id="btn-heater" class="filter-btn" onclick="filterProducts('heater')">
-                    <i class="fas fa-fire-flame-simple"></i> <span id="text-heater">Qızdırıcılar</span>
+                <button type="button" id="btn-heater" class="filter-btn" aria-pressed="false" onclick="filterProducts('heater')">
+                    <i class="fas fa-fire-flame-simple" aria-hidden="true"></i> <span id="text-heater">Qızdırıcılar</span>
                 </button>
-                <button id="btn-kombi" class="filter-btn" onclick="filterProducts('kombi')">
-                    <i class="fas fa-temperature-arrow-up"></i> <span id="text-kombi">Kombilər</span>
+                <button type="button" id="btn-kombi" class="filter-btn" aria-pressed="false" onclick="filterProducts('kombi')">
+                    <i class="fas fa-temperature-arrow-up" aria-hidden="true"></i> <span id="text-kombi">Kombilər</span>
                 </button>
-                <button id="btn-nasos" class="filter-btn" onclick="filterProducts('nasos')">
-                    <i class="fas fa-droplet"></i> <span id="text-nasos">Su nasosları</span>
+                <button type="button" id="btn-nasos" class="filter-btn" aria-pressed="false" onclick="filterProducts('nasos')">
+                    <i class="fas fa-droplet" aria-hidden="true"></i> <span id="text-nasos">Su nasosları</span>
                 </button>
             </div>
         </div>
@@ -102,11 +121,11 @@
     </main>
 
     <!-- Səbət Modalı (Yan Panel) -->
-    <div id="cart-modal" class="cart-modal" onclick="closeOnOverlay(event, 'cart-modal')">
+    <div id="cart-modal" class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title" onclick="closeOnOverlay(event, 'cart-modal')">
         <div class="cart-content">
             <div class="cart-header">
-                <h3><i class="fas fa-shopping-bag"></i> <span id="cart-modal-title">Səbətiniz</span></h3>
-                <button class="close-btn" onclick="toggleCart()">✕</button>
+                <h2><i class="fas fa-shopping-bag" aria-hidden="true"></i> <span id="cart-modal-title">Səbətiniz</span></h2>
+                <button type="button" class="close-btn" aria-label="Bağla" onclick="toggleCart()">✕</button>
             </div>
 
             <div id="cart-items" class="cart-items"></div>
@@ -120,24 +139,24 @@
                 <!-- Checkout Form -->
                 <div class="checkout-form">
                     <label id="name-label" for="customer-name">Ad və Soyadınız:</label>
-                    <input type="text" id="customer-name" placeholder="Məs: Əli Əliyev">
+                    <input type="text" id="customer-name" autocomplete="name" maxlength="50" placeholder="Məs: Əli Əliyev">
 
                     <label id="phone-label" for="customer-phone">Əlaqə nömrəniz:</label>
                     <div class="phone-input-group">
-                        <select id="country-code" onchange="updatePhoneMask()">
+                        <select id="country-code" aria-label="Ölkə kodu" onchange="updatePhoneMask()">
                             <option value="+994" data-length="9">+994 (AZ)</option>
                             <option value="+90" data-length="10">+90 (TR)</option>
                             <option value="+7" data-length="10">+7 (RU)</option>
                             <option value="+44" data-length="10">+44 (UK)</option>
                         </select>
-                        <input type="tel" id="customer-phone" placeholder="701234567" maxlength="9" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                        <input type="tel" id="customer-phone" placeholder="701234567" autocomplete="tel" maxlength="20" aria-describedby="phone-hint">
                     </div>
                     <small id="phone-hint">Nömrəni kodsuz daxil edin (9 rəqəm)</small>
 
-                    <div id="checkout-error" class="error-box"></div>
+                    <div id="checkout-error" class="error-box" role="alert"></div>
 
-                    <button id="checkout-submit-btn" class="checkout-btn" onclick="checkoutOrder()">
-                        <i class="fas fa-check-circle"></i> <span id="complete-btn-text">Sifarişi Təsdiq Et</span>
+                    <button type="button" id="checkout-submit-btn" class="checkout-btn" onclick="checkoutOrder()">
+                        <i class="fas fa-check-circle" aria-hidden="true"></i> <span id="complete-btn-text">Sifarişi Təsdiq Et</span>
                     </button>
                 </div>
             </div>
@@ -145,39 +164,42 @@
     </div>
 
     <!-- Məhsul Detal Modalı -->
-    <div id="product-modal" class="modal" onclick="closeOnOverlay(event, 'product-modal')">
+    <div id="product-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" onclick="closeOnOverlay(event, 'product-modal')">
         <div class="modal-content">
-            <button class="modal-close-btn" onclick="closeProductModal()">✕</button>
+            <button type="button" class="modal-close-btn" aria-label="Bağla" onclick="closeProductModal()">✕</button>
             <div id="modal-product-details"></div>
         </div>
     </div>
 
     <!-- Uğurlu Sifariş Modalı -->
-    <div id="success-modal" class="modal" onclick="closeOnOverlay(event, 'success-modal')">
+    <div id="success-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="success-title" onclick="closeOnOverlay(event, 'success-modal')">
         <div class="modal-content success-box">
             <div class="success-icon">
-                <i class="fas fa-check"></i>
+                <i class="fas fa-check" aria-hidden="true"></i>
             </div>
-            <h3 id="success-title">Sifarişiniz uğurla qəbul edildi!</h3>
+            <h2 id="success-title">Sifarişiniz uğurla qəbul edildi!</h2>
             <p id="success-desc">Tezliklə nümayəndəmiz sizinlə əlaqə saxlayacaq.</p>
-            <button class="add-to-cart" onclick="closeSuccessModal()" style="width: 100%; margin-top: 20px;">Bağla</button>
+            <button type="button" id="success-close" class="add-to-cart detail-add" onclick="closeSuccessModal()">Bağla</button>
         </div>
     </div>
 
     <!-- Bildiriş (Toast) -->
-    <div id="toast" class="toast">Məhsul səbətə əlavə edildi!</div>
+    <div id="toast" class="toast" role="status"></div>
 
     <!-- Sürətli WhatsApp Düyməsi -->
-    <a href="https://wa.me/994776110233" target="_blank" class="whatsapp-float" title="WhatsApp ilə əlaqə">
-        <i class="fab fa-whatsapp"></i>
+    <aside aria-label="WhatsApp">
+    <a href="https://wa.me/994776110233" target="_blank" rel="noopener" class="whatsapp-float" title="WhatsApp ilə əlaqə" aria-label="WhatsApp ilə əlaqə">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
     </a>
+    </aside>
 
     <!-- Footer -->
     <footer class="site-footer">
-        <p>© 2026 <strong>bathshop.az</strong> — Bütün hüquqlar qorunur. | Əlaqə: <a href="tel:0776110233">077 611 02 33</a></p>
-        <p><span style="display:block;margin-top:14px;padding-top:12px;border-top:1px solid rgba(128,128,128,.3);font-weight:600">Sayt sifarişi və digər sayt nümunələrini görmək üçün: <a href="https://ayfar.dev/" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline">ayfar.dev</a> · <a href="https://www.instagram.com/ziiyaa.a_/" target="_blank" rel="noopener">Instagram</a></span></p>
+        <p>© 2026 <strong>bathshop.az</strong> — <span id="footer-rights">Bütün hüquqlar qorunur.</span> | <span id="footer-contact">Əlaqə:</span> <a href="tel:+994776110233">077 611 02 33</a></p>
+        <p><span style="display:block;margin-top:14px;padding-top:12px;border-top:1px solid rgba(128,128,128,.3);font-weight:600"><span id="footer-credit">Sayt sifarişi və digər sayt nümunələrini görmək üçün:</span> <a href="https://ayfar.dev/" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline">ayfar.dev</a> · <a href="https://www.instagram.com/ziiyaa.a_/" target="_blank" rel="noopener">Instagram</a></span></p>
     </footer>
 
-    <script src="app.js?v=3"></script>
+    <script src="products-i18n.js?v=1"></script>
+    <script src="app.js?v=4"></script>
 </body>
 </html>

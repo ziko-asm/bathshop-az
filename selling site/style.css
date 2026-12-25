@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
 * {
     margin: 0;
     padding: 0;
@@ -217,14 +215,14 @@ body {
     margin-bottom: 2rem;
 }
 
-.container h2 {
+.section-header h2 {
     font-size: 1.85rem;
     font-weight: 800;
     color: #0f172a;
     position: relative;
 }
 
-.container h2::after {
+.section-header h2::after {
     content: '';
     display: block;
     width: 50px;
@@ -271,7 +269,7 @@ body {
 /* Məhsul Grid və Kartı */
 .products-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
     gap: 26px;
 }
 
@@ -552,7 +550,7 @@ body {
     border-bottom: 1px solid #e2e8f0;
 }
 
-.cart-header h3 {
+.cart-header h2 {
     font-size: 1.2rem;
     font-weight: 800;
     color: #0f172a;
@@ -927,5 +925,210 @@ body {
     }
     .author-badge {
         padding: 10px;
+    }
+}
+
+/* ---------- Pəncərələr və klaviatura ---------- */
+body.no-scroll {
+    overflow: hidden;
+}
+
+:focus-visible {
+    outline: 3px solid #0284c7;
+    outline-offset: 2px;
+}
+
+.checkout-form input:focus-visible,
+.checkout-form select:focus-visible,
+.lang-wrapper select:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+}
+
+/* Uzun təsvirdə də "bağla" düyməsi görünən qalır */
+.modal-close-btn {
+    position: sticky;
+    top: 0;
+    right: auto;
+    margin: -14px -14px 0 auto;
+    width: 40px;
+    height: 40px;
+    z-index: 2;
+}
+
+.modal-content {
+    max-height: 88dvh;
+    overscroll-behavior: contain;
+}
+
+#modal-product-details {
+    margin-top: 10px;
+}
+
+.detail-grid h2 {
+    font-size: 1.4rem;
+    line-height: 1.3;
+}
+
+.detail-price {
+    margin-top: 8px;
+}
+
+.detail-desc {
+    color: #475569;
+    margin-bottom: 12px;
+}
+
+.detail-add {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px;
+}
+
+/* ---------- Səbət ---------- */
+.cart-content {
+    max-height: 100dvh;
+    overscroll-behavior: contain;
+}
+
+.cart-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.close-btn {
+    width: 40px;
+    height: 40px;
+}
+
+.cart-item-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.qty-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+}
+
+.qty-controls span {
+    min-width: 20px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.remove-btn {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.phone-input-group input {
+    min-width: 0;
+}
+
+.wa-order-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #0f7a3d;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ---------- Header və kiçik ekranlar ---------- */
+.lang-wrapper select {
+    min-height: 28px;
+}
+
+.domain-name {
+    white-space: nowrap;
+}
+
+.header-right {
+    flex-shrink: 0;
+}
+
+.product-actions {
+    flex-wrap: wrap;
+}
+
+.toast {
+    max-width: calc(100vw - 32px);
+    width: max-content;
+    text-align: center;
+    pointer-events: none;
+}
+
+.toast:not(.show) {
+    visibility: hidden;
+}
+
+/* Altdakı WhatsApp düyməsi footer mətnini örtməsin */
+.site-footer {
+    padding-bottom: 6rem;
+}
+
+@media (max-width: 768px) {
+    /* 16px-dən kiçik sahələrdə iPhone səhifəni özü böyüdür */
+    .checkout-form input,
+    .checkout-form select {
+        font-size: 16px;
+    }
+    .hero-banner {
+        padding: 3rem 1.25rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .author-badge,
+    .logo-icon {
+        display: none;
+    }
+    .site-header {
+        padding: 0.75rem 1rem;
+    }
+    .logo-container {
+        gap: 8px;
+    }
+    .domain-name {
+        font-size: 1.2rem;
+    }
+    .container {
+        padding: 0 1rem;
+    }
+    .filter-btn {
+        padding: 10px 14px;
+    }
+    .modal-content {
+        padding: 1.5rem 1.25rem;
+    }
+}
+
+@media (max-width: 350px) {
+    .lang-wrapper i {
+        display: none;
+    }
+    .site-logo {
+        height: 34px;
+    }
+    .cart-item-img {
+        width: 72px;
+        height: 72px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
     }
 }

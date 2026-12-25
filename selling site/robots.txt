@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bathshop-az-selling-site.vercel.app/sitemap.xml
